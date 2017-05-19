@@ -28,10 +28,11 @@ that will cover the most common use cases:
 Concepts
 ~~~~~~~~
 
-Git is a *distributed* VCS (version control system) and conceptually very
-different from the likes of CVS or SVN. Please forget everything that you know
-about SVN and carefully read the following table to understand the key concepts
-in git.
+Git is a *distributed* VCS (version control system), meaning that it has a very
+flexible approach to collaborating with one, many or even no other parties (see
+Remotes_). It is conceptually very different from the likes of CVS or SVN.
+Please forget everything that you know about SVN and carefully read the
+following table to understand the key concepts in git.
 
 +-------------------------+---------------------------------------------------+
 | Concept                 | Meaning                                           |
@@ -75,7 +76,8 @@ At this point, take a few minutes and think about the following questions:
 - what is a repository and how does it differ from a working-tree?
 - will all changes in the work-tree automatically be part of the next commit?
 - is it an expensive operation to create a branch?
-- is there a need for a dedicated upstream repository?
+- do all clones of a repository have equal rights or is there an upstream
+  repository that plays a special role?
 - is it possible to have remote repositories that have no commits in common?
 - why should the history be a DAG and how is this property enforced on a
   technical level?
@@ -554,64 +556,8 @@ help your understanding of git:
 Comparison with SVN
 ===================
 
-The following is a non-comprehensive list of the most important concepts in
-git, mentioning a few differences to SVN. Taking a few minutes to understand
-this will make your life *a lot* easier down the road:
-
-- in git history is structured as a DAG (directed acyclic graph) of *commits*
-  rather than a linear series of revisions. This means that each commit can
-  have zero or more parents, but there are no commits who are direct or
-  indirect ancestors of itself.
-
-- git commits are labeled by their SHA1 hash rather than a revision number.
-
-- a *branch* or *tag* in git is a pointer to a commit. In comparison, SVN
-  doesn't have a true builtin concepts of branches but relies on conventions
-  upheld by the user instead. Branches and tags in SVN are created as copies
-  of a directory.
-
-- the main branch that corresponds to SVN's *trunk* is conventionally called
-  *master* in git.
-
-- git has an *index* or *staging area* that determines what goes into the next
-  commit. Changes are added to the index using the ``git add`` command. The
-  index defines the tree of the next commit.
-
-- in git everyone operates on their own repository and commits are created in
-  the local repository (``git commit``) rather than everyone working and
-  creating commits simultaneously on the same the repository. This means that
-  conflict resolution is only necessary when merging branches, not on every
-  commit.
-
-- git is a *distributed* VCS (version control system), meaning that it has a
-  very flexible approach to collaborating with one, many or even no other
-  parties (see Remotes_) – as opposed to SVN where you are usually bound to
-  exactly one upstream SVN server.
-
-- in git users *clone* the repository (``git clone``) which means that they
-  obtain not only the checked out source code, but fully-fledged copies of the
-  entire repository including its history and all branches. These clones can
-  function independently of the original repository. In SVN, users *checkout*
-  (``svn co``) a source code directory. Accessing the log or switching
-  branches requires network access.
-
-- You only access the network when you want to synchronize your work, i.e.
-  either publish your commits (``git push``) or retrieve new commits from the
-  server (``git fetch`` or ``git pull``). This means that in git most
-  operations are very fast compared to SVN.
-
-- git can be used without any local or remote server. You can turn arbitrary
-  directories into git repositories by typing ``git init`` and later add and
-  remove remotes fully dynamically.
-
-- git has very powerful mechanisms to rewrite history, i.e. one can freely
-  insert, drop, modify and even fuse commits before publishing them. However,
-  you should never do this with commits that have been seen or created by
-  others. Most importantly, never alter commits that have been merged to
-  *master*.
-
-
-This is summarized in the following table:
+The most important differences between git and SVN are summarized by the
+following table:
 
 +-------------------------+-------------------------+-------------------------+
 | Aspect                  | SVN                     | git                     |
@@ -637,10 +583,8 @@ This is summarized in the following table:
 +-------------------------+-------------------------+-------------------------+
 | network access          | most operations         | only for synchronizing  |
 +-------------------------+-------------------------+-------------------------+
-| history alteration      | static                  | yes, fully dynamic      |
+| history alteration      | mostly static           | yes, fully dynamic      |
 +-------------------------+-------------------------+-------------------------+
-
-You are also strongly encouraged to read more about `Git internals`_.
 
 
 Adding an SSH key
