@@ -9,6 +9,14 @@ that will cover the most common use cases:
 
   - `Getting help`_
   - `Inspection`_
+  - `Cloning`_
+  - `Referring to commits`_
+  - `Branching & Tagging`_
+  - `Remotes`_
+  - `Merging`_
+  - `Conflict resolution`_
+  - `History alteration`_
+  - `Bisecting`_
 
 - `Related topics`_
 
@@ -30,26 +38,28 @@ following table to understand the key concepts in git.
 +-------------------------+---------------------------------------------------+
 | Concept                 | Meaning                                           |
 +=========================+===================================================+
+| **git specific lang**                                                       |
++-------------------------+---------------------------------------------------+
 | *work-tree*             | the files actually present in your filesystem (at |
 |                         | the top level where also the ``.git`` folder is)  |
 +-------------------------+---------------------------------------------------+
 | *repository*            | storage of *objects* and *references* to *objects*|
 |                         | (stored in ``.git/`` folder)                      |
 +-------------------------+---------------------------------------------------+
-| *reference*             | SHA-1 hash of the *object* payload                |
+| *object reference*      | SHA-1 hash of the *object* payload                |
 +-------------------------+---------------------------------------------------+
 | *object*                | can be *file*, *tree* or *commit*                 |
 +-------------------------+---------------------------------------------------+
-| *file*                  | payload: contents of a file                       |
+| *object: file*          | payload: contents of a file                       |
 +-------------------------+---------------------------------------------------+
-| *tree*                  | payload: list of names, plus *references* to the  |
+| *object: tree*          | payload: list of names, plus *references* to the  |
 |                         | corresponding *files* and *subtrees*              |
 +-------------------------+---------------------------------------------------+
-| *commit*                | payload: message, author, date, reference to tree,|
+| *object: commit*        | payload: message, author, date, reference to tree,|
 |                         | reference to parent(s), other metadata            |
 +-------------------------+---------------------------------------------------+
-| *history*               | set of all *commits* that are ancestors of a      |
-|                         | *commit* (DAG = directed acyclic graph)           |
+| *history*               | directed acyclic graph (DAG) of all ancestor      |
+|                         | *commits* of a *commit*                           |
 +-------------------------+---------------------------------------------------+
 | *branch*                | *reference* to *commit*                           |
 +-------------------------+---------------------------------------------------+
@@ -61,19 +71,34 @@ following table to understand the key concepts in git.
 | *remote*                | a related repository located elsewhere on the     |
 |                         | network or filesystem                             |
 +-------------------------+---------------------------------------------------+
+| **General terms**                                                           |
++-------------------------+---------------------------------------------------+
 | *merge*                 | joining multiple branches                         |
 +-------------------------+---------------------------------------------------+
+| *(un-)tracked*          | whether a file is registered for version control  |
++-------------------------+---------------------------------------------------+
+| *checkout*              | instance of the tracked files in the working tree |
+|                         | (created/updated from the object repository)      |
++-------------------------+---------------------------------------------------+
+| *clone*                 | full copy of a git repository                     |
++-------------------------+---------------------------------------------------+
+| *fork*                  | derived project, with different authors or        |
+|                         | development goals                                 |
++-------------------------+---------------------------------------------------+
 
-At this point, take a few minutes and think about the following questions:
+At this point, take a few minutes and think about the following questions for
+fun and to tighten your understanding:
 
 - what is a repository and how does it differ from a working-tree?
 - will all changes in the work-tree automatically be part of the next commit?
-- is it an expensive operation to create a branch?
+- how expensive is it to create a branch?
 - do all clones of a repository have equal rights or is there an upstream
   repository that plays a special role?
 - is it possible to have remote repositories that have no commits in common?
-- why should the history be a DAG and how is this property enforced on a
-  technical level?
+- is it possible that a commit has an earlier *date* field than its parent?
+- why should the history be a DAG?
+- how is this property enforced on a technical level, i.e. could you manually
+  construct a circular graph of commits?
 - is a commit represented internally as a snapshot of the files or as a diff?
 - if a file with the same data is present in two commits, is it stored twice on
   disk?
@@ -86,14 +111,14 @@ Cheat sheet
 ~~~~~~~~~~~
 
 Rather than enforcing one opinionated work-flow, git has a lot of commands
-that can be used in a very modular fashion. While this may be confusing at
+that can be used in a very modular fashion. While this may be overwhelming at
 first, you will find that most of it is quite natural to learn. We list the
 most common ones here.
 
 **Note:** Most git commands are *safe*, i.e. revertible. This means that they
-will either keep your changes in the working directory or fail, depending on
-the command and whether there will be conflicts between the local changes and
-the performed action.
+will either gracefully handle any uncommitted changes or refuse to execute –
+depending on the command and whether there will be conflicts between the local
+changes and the performed action.
 
 +-------------------------+---------------------------------------------------+
 | Command                 | Purpose                                           |
@@ -184,10 +209,10 @@ the performed action.
 +-------------------------+---------------------------------------------------+
 
 **Note:** These commands are examples of so called *porcelain* commands,
-meaning they are comfortable for regular use. There is another set of so
-called *plumbing* commands that allow a lower level access to git internals.
-These can be useful in certain uncommon situations, for example when doing
-automated history rewrites or when writing your own subcommands.
+meaning they are comfortable for regular use. There is another set of so called
+*plumbing* commands that allow a lower level access to git internals. These can
+be useful in certain less common situations, for example when doing automated
+history rewrites or when writing your own subcommands.
 
 
 Workflow (MAD-X)
@@ -210,8 +235,7 @@ As a very first step, configure your name and email::
     git config --global user.name "Full Name"
     git config --global user.email "email@example.com"
 
-Now fork the `MAD-X repository`_ onto your own github username. If you're lost,
-see `Forking`_.
+Now fork the `MAD-X repository`_ onto your own github username.
 
 Clone your fork and add the official `MAD-X repository`_ as upstream::
 
@@ -220,6 +244,8 @@ Clone your fork and add the official `MAD-X repository`_ as upstream::
     git remote add upstream git@github.com:MethodicalAcceleratorDesign/MAD-X
 
 You're now ready to work on your local copy of the MAD-X repository.
+
+(See also the `Cloning`_ subsection of this document.)
 
 
 Create a new branch
@@ -273,8 +299,9 @@ line after the subject line, e.g.::
 The ``Resolves #NUM`` line can be used to automatically close issues on github
 upon merge.
 
-**Important:** Regularly inspect your status, diff, log and last commit if they
-contain exactly the changes you intended, see `Inspection`_.
+**Important:** Regularly inspect your status, diff, log and last commit to
+check whether they contain exactly the changes you intended, see
+`Inspection`_.
 
 
 Push your changes
@@ -298,6 +325,11 @@ For history modifications, see `History alteration`_.
 
 Common operations
 ~~~~~~~~~~~~~~~~~
+
+This section contains basic usage instructions for the most common git
+operations. For more details please refer to builtin help system (``git
+help``). See also `Getting help`_.
+
 
 Getting help
 ============
@@ -352,9 +384,16 @@ directly before and after committing**:
 +---------------------------+-------------------------------------------------+
 
 
-
 Cloning
 =======
+
+Cloning means copying a remote repository. Note that (unlike a checkout in
+SVN) a clone fetches the entire history and creates a fully-fledged repository
+on which you can work and commit locally without having to push your changes
+to the upstream repository.
+
+For example, cloning the upstream `MAD-X repository` on github to your local
+PC can be achieved as follows:
 
 For users without github account or SSH key::
 
@@ -364,30 +403,106 @@ For users with github account and SSH key::
 
     git clone git@github.com:MethodicalAcceleratorDesign/MAD-X
 
-Note that (unlike SVN) cloning the repository fetches the entire history and
-creates a fully-fledged repository on which you can work and commit locally
-without having to push your changes to the upstream repository.
+Note that a clone is basically equivalent to a series of commands::
 
-If you plan to contribute, you should fork the repository:
+    mkdir MAD-X && cd MAD-X
+    git init
+    git remote add origin git@github.com:MethodicalAcceleratorDesign/MAD-X
+    git fetch origin
+    git checkout master origin/master
 
-
-Forking
-=======
-
-Login to your github account and **fork** the `MAD-X repository`_ to your own
-account (using the button somewhere in the upper right). I recommend accessing
-your fork via SSH (See `Adding an SSH key`_).
-
-.. _MAD-X repository: https://github.com/MethodicalAcceleratorDesign/MAD-X
+If you plan to contribute, you should first login to your github account and
+**fork** the `MAD-X repository`_ on github to your own username (using the
+button somewhere in the upper right). I recommend accessing your fork via SSH
+(See `Adding an SSH key`_).
 
 Now clone your fork using::
 
     git clone git@github.com:USERNAME/MAD-X
 
 If you had already cloned the upstream repository, you can add your own fork
-as an additional remote::
+as an additional remote instead::
 
     git remote add myfork git@github.com:USERNAME/MAD-X
+    git fetch myfork
+
+.. _MAD-X repository: https://github.com/MethodicalAcceleratorDesign/MAD-X
+
+
+Referring to commits
+====================
+
+Many git operations allow or require specifying an ID to a commit. One way to
+do call these commands is using the full SHA-1 hash of the commit. However, it
+is often more convenient to use alternative method to refer to the desired
+commit:
+
+- usually the first 8 or so digits (or another unique subsequence of the
+  commits hash) can identify a commit
+- ``HEAD`` is a symbolic reference to the *active* commit
+- the name of a branch can be used to refer to the last commit in the branch
+- ``COMMIT^`` refers to the first parent of a given commit
+- ``COMMIT^N`` refers to the N'th parent of a given commit (only useful for
+  merge commits, i.e. when a commit has multiple parents)
+- ``COMMIT~N`` refers to the N'th ancestor going back in the commits history
+  via the first parents
+
+Example::
+
+    0a4775ca        Abbreviation of 0a4775caa631b3fb99e75becf8fbb6683b68cf0c
+    HEAD~3          Go back 3 commits from current commit
+    HEAD^2~3        Go back 3 commits from the second parent of current commit
+    master^         The first parent of master
+
+
+Branching & Tagging
+===================
+
+Branches are diverging lines of development, for example for bug fixes or new
+features that can later be merged, see `Merging`_.
+
+In git a branch or tag is merely a pointer, i.e. *reference*, to a commit.
+Creating a branch is an extremely lightweight, atomic operation and involves
+no file copying. When on a branch the reference and creating a new commit
+(``git commit``) the reference is automatically advanced. It is not necessary
+to have an active branch. In this case you operate in so called *detached
+HEAD* mode.
+
+Note that this is very different from SVN which doesn't have a true builtin
+concepts of branches – but relies on conventions upheld by the user instead:
+Branches and tags in SVN are created as copies of a directory. And while
+copying a directory on the server side is cheap in SVN as well, it can lead to
+large network load and disc usage if checking out the entire repository
+including all tags and branches.
+
++-------------------------------+---------------------------------------------+
+| **Branches:**                                                               |
++-------------------------------+---------------------------------------------+
+| ``git branch -a``             | list all branches (including remote ones)   |
++-------------------------------+---------------------------------------------+
+| ``git branch NAME [BASE]``    | create a new branch (at ``BASE``)           |
++-------------------------------+---------------------------------------------+
+| ``git branch -m [OLD] NEW``   | rename branch                               |
++-------------------------------+---------------------------------------------+
+| ``git branch -d NAME``        | delete branch                               |
++-------------------------------+---------------------------------------------+
+| ``git checkout -b NAME``      | create and activate new branch              |
++-------------------------------+---------------------------------------------+
+| ``git push -u origin NAME``   | set upstream tracking branch                |
++-------------------------------+---------------------------------------------+
+| **Tags:**                                                                   |
++-------------------------------+---------------------------------------------+
+| ``git tag NAME [BASE]``       | create a new tag                            |
++-------------------------------+---------------------------------------------+
+| ``git tag -d NAME``           | delete tag                                  |
++-------------------------------+---------------------------------------------+
+| ``git push --tags``           | push tags                                   |
++-------------------------------+---------------------------------------------+
+| **Common operations:**                                                      |
++-------------------------------+---------------------------------------------+
+| ``git fetch -p``              | delete references to remote branches that   |
+|                               | were deleted upstream                       |
++-------------------------------+---------------------------------------------+
 
 
 Remotes
@@ -397,90 +512,166 @@ As a *distributed* version control system, git features a very flexible
 approach to working with multiple parties. This is captured by the concepts of
 *remotes* which specify the URLs (or filesystem path) of remote repositories.
 
-List your remotes::
-
-    git remote -v           # -v stands for verbose
-
-Add a new remote and fetch data into your ``.git`` folder (does not change the
-current working directory)::
-
-    git remote add NAME URL
-    git fetch NAME
-
-Rename an existing remote::
-
-    git remote rename OLD NEW
-
-Delete a remote::
-
-    git remote rm NAME
-
-For example, if you have cloned the upstream repository, created a few
-commits, then forked the repository and you now want to add your fork in order
-to push commits there, you can add it as a new remote like this::
-
-    git remote add myfork git@github.com:USERNAME/MAD-X
-    git fetch
-
-OR::
-
-    git remote rename origin upstream
-    git remote add origin git@github.com:USERNAME/MAD-X
-    git fetch origin
++-------------------------------+---------------------------------------------+
+| ``git remote -v``             | list your remotes with URL (verbose)        |
++-------------------------------+---------------------------------------------+
+| ``git remote add NAME URL``   | add a new remote                            |
++-------------------------------+---------------------------------------------+
+| ``git fetch NAME``            | download data into your ``.git`` folder     |
+|                               | (does not affect the work-tree)             |
++-------------------------------+---------------------------------------------+
+| ``git remote rename OLD NEW`` | rename an existing remote                   |
++-------------------------------+---------------------------------------------+
+| ``git remote rm NAME``        | forget a remote (does not delete the        |
+|                               | upstream repository)                        |
++-------------------------------+---------------------------------------------+
 
 
-Branching
-=========
+Merging
+=======
 
-While copying a directory on the server side is cheap in SVN as well, the
-concept of branches is not natively supported by the VCS.
+Merging is the process of rejoining two or more lines of development.
 
-Branching and tagging in git are extremely lightweight operations (creating a
-pointer).
+Before merging branches, you should first stash (or better commit) uncommitted
+changes::
 
+    git stash
+
+Then download and merge the newest version of the other branch::
+
+    git pull upstream master
+
+Note that this is the same as the two commands::
+
+    git fetch upstream
+    git merge upstream/master
+
+If your current branch refers to a commit in the history of the other branch
+git by default merely *fast-forwards* the pointer without creating a new
+commit. You can enforce the creation of a new merge commit (for purpose of
+getting a cleaner structured history graph)::
+
+    git merge --no-ff other-branch
+
+In some cases there will be merge conflicts, in which case git complains and
+tells you to resolve the conflict. See `Conflict resolution`_.
 
 Conflict resolution
 ===================
 
-.. code-block:: bash
+If there is a merge conflict, check the status to see which files need your
+care::
 
-    # if you have uncommitted changes (or commit!):
-    git stash
+    git status
 
-    # pull in the upstream master:
-    git pull upstream master
+In those files, search for the conflicted sections in between ``<<<<<<``,
+``======`` and ``>>>>>>`` marker lines and manually replace them with the
+correct code (remove the markers!).
 
-    # manually resolve conflicts, relevant sections enclosed by
-    # "<<<<", "====", ">>>>>" lines:
-    vim src/twiss.f90
+When you're done resolving, double check your changes (!), then add the changes
+and commit::
 
-    # add and commit conflict resolution:
-    git add src/twiss.f90
+    git add FILE
+    git diff --cached
     git status
     git commit
-    git push
 
 
 History alteration
 ==================
 
-- if you want to reorder/join/drop/fuse/change commits or you have a branch
-  that is based on an old version of master and you want to move (reapply) the
-  commits onto the new master (or another branch)::
+Apart from committing itself, git has very powerful mechanisms to rewrite
+history, i.e. modify existing commits. One can freely insert, drop, modify and
+even fuse commits before publishing them.
+
+However, this will change the commits and hence their hashes. Therefore, as a
+rule of thumb you should **never do this** with commits that have been seen or
+created by others.  Most importantly, never alter commits that have been
+merged to *master*.
+
+amend
+-----
+
+If you just want to add additional changes to most recent commit, you can add
+them to the index and simply type::
+
+    git commit --amend
+
+rebase
+------
+
+If you want to reorder/join/drop/fuse/modify commits in your recent history or
+if you have a branch that is based on an old version of master and you want to
+move (reapply) the commits onto the new master (or another branch)::
 
     git fetch upstream
     git rebase -i upstream/master
 
-  In certain situations, you might need::
+I recommend to **always** use the ``-i`` option!
 
-    git rebase -i --onto upstream/master BASE_POINT BRANCH_NAME
+In certain situations, you might need::
 
-  Where BASE_POINT specifies the parent of the first commit to reapply onto
-  the upstream master.
+    git rebase -i --onto master next topic
 
-Contributing changes
-====================
+This allows to transform a commit graph like this::
 
+    o---o---o---o---o  master
+         \
+          o---o---o---o---o  next
+                           \
+                            o---o---o  topic
+
+into a graph that looks like this::
+
+    o---o---o---o---o  master
+        |            \
+        |             o'--o'--o'  topic
+         \
+          o---o---o---o---o  next
+
+Rebasing is extremely useful to clean up your history and fix bugs into the
+commits that introduced them, before publishing your changes. Having a clean
+bug-free history is important for peer-review and especially for `Bisecting`_.
+I usually rebase many times every day.
+
+filter-branch
+-------------
+
+A less common operation is the ``git filter-branch`` command, which allows to
+rewrite the history of one or many branches. It is useful mainly before
+publishing a previously private repository or extracting code and history from
+an existing repository. For example, it can be used to:
+
+- remove certain files from all previous commits
+- move all files in a folder to a different location
+- change commit messages in a systematic way
+- extract the history of a subfolder or a specific file
+
+In fact, ``filter-branch`` was used during the migration of the MAD-X SVN
+repository to git to add the revision numbers to the commit messages.
+
+Bisecting
+=========
+
+``git bisect`` is a convenient tool to find the commit that introduced a bug
+(or more generally: changed a behaviour) using a logarithmic number of steps.
+
+
++-------------------------------+---------------------------------------------+
+| ``git bisect start NEW OLD``  | start bisecting, you provide a commit that  |
+|                               | you know to have the new behaviour and one  |
+|                               | you to to behave the old way.               |
++-------------------------------+---------------------------------------------+
+| ``git bisect (new|old)``      | after testing, manually mark the current    |
+|                               | commit as having the new/old behaviour and  |
+|                               | checkout the next commit.                   |
++-------------------------------+---------------------------------------------+
+| ``git bisect run COMMAND``    | execute a script that determines whether    |
+|                               | commits are old/new based on exit status    |
+|                               | for the rest of all bisected commits.       |
++-------------------------------+---------------------------------------------+
+| ``git bisect reset``          | reset after bisecting                       |
++-------------------------------+---------------------------------------------+
 
 
 Related topics
@@ -559,7 +750,7 @@ following table:
 +-------------------------+-------------------------+-------------------------+
 | conflict resolution     | on every commit         | only when merging       |
 +-------------------------+-------------------------+-------------------------+
-| server / remotes        | exactly one SVN server  | 0+, fully dynamic       |
+| server / remotes        | exactly one SVN server  | fully dynamic           |
 +-------------------------+-------------------------+-------------------------+
 | local data              | checkout (only files,   | fully fledged clone of  |
 |                         | only one branch)        | the entire repository   |
