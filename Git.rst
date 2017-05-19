@@ -1,50 +1,133 @@
-Cheat sheet
-~~~~~~~~~~~
-
 For users not familiar with git, we provide some references and a cheat sheet
 that will cover the most common use cases:
 
-- `Getting help`_
-- `Git concepts`_
-- `Git internals`_
-- `Overview`_ (most of what you will need in 5 minutes)
+- `Getting started`_
 
-In more detail:
+  - `Concepts`_
+  - `Cheat sheet`_
+  - `Setup`_
+  - `Workflow`_ (most of what you will need in 5 minutes)
+  - `Comparison with SVN`_
 
-- `Cloning`_
-- `Forking`_
-- `Remotes`_
-- `Adding an SSH key`_
+- `Details`_
 
-Getting help
-============
+  - `Getting help`_
+  - `Cloning`_
+  - `Forking`_
+  - `Remotes`_
 
-git is very well documented. The man page for every subcommand can be accessed
-by typing:
+- `Advanced`_
+
+  - `Compared to SVN`_
+  - `Git internals`_
+
+- `Related topics`_
+
+  - `Adding an SSH key`_
+
+
+Getting started
+~~~~~~~~~~~~~~~
+
+Concepts
+========
+
+
+Cheat sheet
+===========
+
+
+Setup
+=====
+
+Before starting to commit, configure your name and email::
+
+    git config --global user.name "Full Name"
+    git config --global user.email "email@example.com"
+
+Do once the following:
+
+- fork the `MAD-X repository`_ onto your own github username (see `Forking`_).
+
+- clone your fork and add the official `MAD-X repository`_ as upstream::
+
+    git clone git@github.com:USERNAME/MAD-X
+    cd MAD-X
+    git remote add upstream git@github.com:MethodicalAcceleratorDesign/MAD-X
+
+
+Workflow
+========
+
+In order to contribute patches, proceed as follows:
+
+- make sure your upstream is up-to-date::
+
+    git fetch upstream
+
+  (Note this command just fetches data to be stored into the ``.git`` folder
+  but never interferes with your local checkout.)
+
+- create a branch for your new feature/bugfix. Most of the time you will want
+  to branch off the upstream master::
+
+    git checkout -b my_feature upstream/master
+    git push -u origin my_feature
+
+- edit files, build and test, e.g.::
+
+    vim src/twiss.f90
+    make madx-linux64-gnu
+    make tests
+
+- important: check differences between local files and index::
+
+    git diff
+
+- add relevant changes to the INDEX::
+
+    git add -p src/twiss.f90
+
+  (with ``-p``, you can select individual chunks from the file to be added)
+
+- important: inspect the status and commit added changes to your local repository::
+
+    git diff --cached
+    git status
+
+- commit::
+
+    git commit -m "Implement awesome feature XYZ"
+
+- important: inspect your commit::
+
+    git show
+
+- remove the previous commit from the history, but keep all the changes in the
+  working directory::
+
+    git reset
+
+- check your history:
 
 .. code-block:: bash
 
-    git help COMMAND
+    git log                         # commits of current branch
+    git log --all --graph           # all branches
 
-    # e.g.:
-    git help commit
+- if/when you want, publish your changes to github::
 
-Note that git also has great official online resources such as tutorials and
-comprehensive documentation that you should absolutely refer to in case of
-problems:
+    git push
 
-- book_
-- documentation_
-- `crash course`_ for SVN users
+- go to the github website and create a pull request
 
-.. _git:                https://git-scm.com/
-.. _book:               https://git-scm.com/book/en/v2
-.. _documentation:      https://git-scm.com/docs
-.. _crash course:       https://git-scm.com/course/svn.html
+- in case of merge conflicts, see `Conflict resolution`_
+
+- for history modifications, see `History alteration`_
 
 
-Git concepts
-============
+Comparison with SVN
+===================
 
 The following is a non-comprehensive list of the most important concepts in
 git, mentioning a few differences to SVN. Taking a few minutes to understand
@@ -135,141 +218,34 @@ This is summarized in the following table:
 You are also strongly encouraged to read more about `Git internals`_.
 
 
+Details
+~~~~~~~
 
-Git internals
-=============
+Getting help
+============
 
-The following is a very brief summary of some of the git internals that may
-help your understanding of git:
-
-- git *repositories* are a collection of *objects* stored inside the ``.git``
-  repository.
-
-- git *objects* consist of some blob of data and are referenced by their SHA-1
-  hash. The most important objects and their data blobs are:
-
-  - *file*: the file content
-  - *tree*: list of filenames + references to the corresponding objects
-  - *commit*:
-    - commit message, author, date and other metadata
-    - reference to the file tree
-    - references to parent commit(s)
-
-- note that this has the following important implications:
-
-  - commits are snapshots that have direct knowledge of the entire working
-    directory, they are not implemented changesets.
-  - since hashes are deterministic, commit IDs are deterministic based
-    contents, parents and other metadata, *and*:
-  - tree/file IDs are deterministic based on contents – which means that
-    identical files will only be stored once on disc
-  - using a cryptographic hash (more or less):
-
-    - ensures that it is computationally infeasible to generate cyclic
-      histories
-    - can be used to verify data integrity
-    - allows to detect attempts of tempering
-
-- git *branches* are just pointers (references to) to commits. As such,
-  branching is an extremely lightweight operation. (Compare this to SVN, where
-  a branch is a copy of a directory. Here, while creating and switching
-  branches are cheap operations as well, branches can lead to significant
-  overhead when checking out the entire repository including all branches and
-  tags.)
-
-- git has a garbage collector that can delete *objects* if they become
-  unreferenced for too long (e.g. more than a week). Objects referenced
-  directly or indirectly by a branch or tag will never be deleted by git.
-
-- As long as objects are not deleted they can always be checked out or
-  queried otherwise. ``git reflog`` is a useful tool to get the hashes of
-  commits that were deleted by accident.
-
-
-Overview
-========
-
-Before starting to commit, configure your name and email::
-
-    git config --global user.name "Full Name"
-    git config --global user.email "email@example.com"
-
-Do once the following:
-
-- fork the `MAD-X repository`_ onto your own github username (see `Forking`_).
-
-- clone your fork and add the official `MAD-X repository`_ as upstream::
-
-    git clone git@github.com:USERNAME/MAD-X
-    cd MAD-X
-    git remote add upstream git@github.com:MethodicalAcceleratorDesign/MAD-X
-
-In order to contribute patches, proceed as follows:
-
-- make sure your upstream is up-to-date::
-
-    git fetch upstream
-
-  (Note this command just fetches data to be stored into the ``.git`` folder
-  but never interferes with your local checkout.)
-
-- create a branch for your new feature/bugfix. Most of the time you will want
-  to branch off the upstream master::
-
-    git checkout -b my_feature upstream/master
-    git push -u origin my_feature
-
-- edit files, build and test, e.g.::
-
-    vim src/twiss.f90
-    make madx-linux64-gnu
-    make tests
-
-- important: check differences between local files and index::
-
-    git diff
-
-- add relevant changes to the INDEX::
-
-    git add -p src/twiss.f90
-
-  (with ``-p``, you can select individual chunks from the file to be added)
-
-- important: inspect the status and commit added changes to your local repository::
-
-    git diff --cached
-    git status
-
-- commit::
-
-    git commit -m "Implement awesome feature XYZ"
-
-- important: inspect your commit::
-
-    git show
-
-- remove the previous commit from the history, but keep all the changes in the
-  working directory::
-
-    git reset
-
-- check your history:
+git is very well documented. The man page for every subcommand can be accessed
+by typing:
 
 .. code-block:: bash
 
-    git log                         # commits of current branch
-    git log --all --graph           # all branches
+    git help COMMAND
 
-- if/when you want, publish your changes to github::
+    # e.g.:
+    git help commit
 
-    git push
+Note that git also has great official online resources such as tutorials and
+comprehensive documentation that you should absolutely refer to in case of
+problems:
 
-- go to the github website and create a pull request
+- book_
+- documentation_
+- `crash course`_ for SVN users
 
-- in case of merge conflicts, see `Conflict resolution`_
-
-- for history modifications, see `History alteration`_
-
+.. _git:                https://git-scm.com/
+.. _book:               https://git-scm.com/book/en/v2
+.. _documentation:      https://git-scm.com/docs
+.. _crash course:       https://git-scm.com/course/svn.html
 
 
 Cloning
@@ -348,26 +324,17 @@ OR::
     git fetch origin
 
 
-Adding an SSH key
-=================
+Branching
+=========
 
-If you plan to contribute, I recommend accessing the repository via SSH rather
-than HTTPS. This means that you will not have to enter your password on every
-push. If you haven't already, **create an SSH key**::
+While copying a directory on the server side is cheap in SVN as well, the
+concept of branches is not natively supported by the VCS.
 
-    ssh-keygen -b 4096
-
-You can leave the password blank to store the key unencrypted (!) to your home
-folder. In this case, you won't need to enter password when pushing (in my
-opinion, if someone gets access to your harddrive, all your data is
-compromised anyway). If you dislike storing the key without further
-protection, you can enter a password and consider
+Branching and tagging in git are extremely lightweight operations (creating a
+pointer).
 
 
-Copy the SSH public key (``cat ~/.ssh/config/id_rsa.pub``) and add it on your
-github settings_ page.
 
-.. _settings: https://github.com/settings/keys
 
 
 Conflict resolution
@@ -411,7 +378,6 @@ History alteration
 
 Contributing changes
 ====================
-
 
 
 Settings and aliases
@@ -485,3 +451,80 @@ and what they do:
     %C(yellow)%h%C(cyan)% an %C(green)(%ar)%C(red)%d%n\
     %C(white)%s%n\
 
+
+Advanced
+~~~~~~~~
+
+Git internals
+=============
+
+The following is a very brief summary of some of the git internals that may
+help your understanding of git:
+
+- git *repositories* are a collection of *objects* stored inside the ``.git``
+  repository.
+
+- git *objects* consist of some blob of data and are referenced by their SHA-1
+  hash. The most important objects and their data blobs are:
+
+  - *file*: the file content
+  - *tree*: list of filenames + references to the corresponding objects
+  - *commit*:
+    - commit message, author, date and other metadata
+    - reference to the file tree
+    - references to parent commit(s)
+
+- note that this has the following important implications:
+
+  - commits are snapshots that have direct knowledge of the entire working
+    directory, they are not implemented changesets.
+  - since hashes are deterministic, commit IDs are deterministic based
+    contents, parents and other metadata, *and*:
+  - tree/file IDs are deterministic based on contents – which means that
+    identical files will only be stored once on disc
+  - using a cryptographic hash (more or less):
+
+    - ensures that it is computationally infeasible to generate cyclic
+      histories
+    - can be used to verify data integrity
+    - allows to detect attempts of tempering
+
+- git *branches* are just pointers (references to) to commits. As such,
+  branching is an extremely lightweight operation. (Compare this to SVN, where
+  a branch is a copy of a directory. Here, while creating and switching
+  branches are cheap operations as well, branches can lead to significant
+  overhead when checking out the entire repository including all branches and
+  tags.)
+
+- git has a garbage collector that can delete *objects* if they become
+  unreferenced for too long (e.g. more than a week). Objects referenced
+  directly or indirectly by a branch or tag will never be deleted by git.
+
+- As long as objects are not deleted they can always be checked out or
+  queried otherwise. ``git reflog`` is a useful tool to get the hashes of
+  commits that were deleted by accident.
+
+
+Related topics
+~~~~~~~~~~~~~~
+
+Adding an SSH key
+=================
+
+If you plan to contribute, I recommend accessing the repository via SSH rather
+than HTTPS. This means that you will not have to enter your password on every
+push. If you haven't already, **create an SSH key**::
+
+    ssh-keygen -b 4096
+
+You can leave the password blank to store the key unencrypted (!) to your home
+folder. In this case, you won't need to enter password when pushing (in my
+opinion, if someone gets access to your harddrive, all your data is
+compromised anyway). If you dislike storing the key without further
+protection, you can enter a password and consider
+
+
+Copy the SSH public key (``cat ~/.ssh/config/id_rsa.pub``) and add it on your
+github settings_ page.
+
+.. _settings: https://github.com/settings/keys
