@@ -1,10 +1,12 @@
 For users not familiar with git, we provide some references and a cheat sheet
 that will cover the most common use cases:
 
-- `Getting started`_
 
-  - `Concepts`_
-  - `Cheat sheet`_
+- `Concepts`_
+- `Cheat sheet`_
+
+- `Getting started (MAD-X)`_
+
   - `Setup`_
   - `Workflow`_ (most of what you will need in 5 minutes)
   - `Comparison with SVN`_
@@ -25,11 +27,8 @@ that will cover the most common use cases:
   - `Adding an SSH key`_
 
 
-Getting started
-~~~~~~~~~~~~~~~
-
 Concepts
-========
+~~~~~~~~
 
 Git is a *distributed* VCS (version control system) and conceptually very
 different from the likes of CVS or SVN. Please forget everything that you know
@@ -91,7 +90,7 @@ internals`_.
 
 
 Cheat sheet
-===========
+~~~~~~~~~~~
 
 Rather than enforcing one opinionated work-flow, git has a lot of commands
 that can be used in a very modular fashion. While this may be confusing at
@@ -149,7 +148,9 @@ the performed action.
 +-------------------------+---------------------------------------------------+
 | ``checkout COMMIT``     | move `HEAD` and checkout files (safe!) **OR:**    |
 +-------------------------+---------------------------------------------------+
-| ``checkout -- FILE``    | overwrite local changes (**DANGEROUS**)           |
+| ``checkout BRANCH``     | also: switch branches (safe!) **OR:**             |
++-------------------------+---------------------------------------------------+
+| ``checkout -- FILE``    | also: overwrite local changes (**DANGEROUS**)     |
 +-------------------------+---------------------------------------------------+
 | ``stash``               | save local changes + ``reset --hard``             |
 +-------------------------+---------------------------------------------------+
@@ -192,93 +193,119 @@ These can be useful in certain uncommon situations, for example when doing
 automated history rewrites or when writing your own subcommands.
 
 
+Getting started (MAD-X)
+~~~~~~~~~~~~~~~~~~~~~~~
+
 Setup
 =====
 
-Before starting to commit, configure your name and email::
+As a very first step, configure your name and email::
 
     git config --global user.name "Full Name"
     git config --global user.email "email@example.com"
 
-Do once the following:
+Now fork the `MAD-X repository`_ onto your own github username. If you're lost,
+see `Forking`_.
 
-- fork the `MAD-X repository`_ onto your own github username (see `Forking`_).
-
-- clone your fork and add the official `MAD-X repository`_ as upstream::
+Clone your fork and add the official `MAD-X repository`_ as upstream::
 
     git clone git@github.com:USERNAME/MAD-X
     cd MAD-X
     git remote add upstream git@github.com:MethodicalAcceleratorDesign/MAD-X
 
+You're now ready to work on your local copy of the MAD-X repository.
+
 
 Workflow
 ========
 
-In order to contribute patches, proceed as follows:
+We employ the following workflow for MAD-X:
 
-- make sure your upstream is up-to-date::
+0. `Fork the official MAD-X repository`_ onto your own github username
+1. `Create a new branch`_ for your feature/bugfix
+2. `Work on your branch`_ until the feature/bugfix is ready for inclusion
+3. `Push your changes`_ to your github
+4. `Create a pull-request`_ for inclusion into the official MAD-X repository
+
+
+Fork the official MAD-X repository
+----------------------------------
+
+See Setup_ and Forking_.
+
+
+Create a new branch
+-------------------
+
+First, make sure that your upstream is up-to-date::
 
     git fetch upstream
 
-  (Note this command just fetches data to be stored into the ``.git`` folder
-  but never interferes with your local checkout.)
+(Note this command just fetches data to be stored into the ``.git`` folder but
+never interferes with your local checkout.)
 
-- create a branch for your new feature/bugfix. Most of the time you will want
-  to branch off the upstream master::
+Now create and checkout a new branch for your new feature/bugfix. Most of the
+time you will want to branch off the upstream master::
 
     git checkout -b my_feature upstream/master
+
+Associate the branch to a branch on your github fork::
+
     git push -u origin my_feature
 
-- edit files, build and test, e.g.::
 
-    vim src/twiss.f90
-    make madx-linux64-gnu
-    make tests
+Work on your branch
+-------------------
 
-- important: check differences between local files and index::
+After making a coherent unit of changes, build *and test* your changes, and
+then add relevant changes to the INDEX::
 
-    git diff
+    git add FILES...
 
-- add relevant changes to the INDEX::
+Note that with the ``-p`` or ``-e`` options, you gain more fine grained control
+over what goes into the index.
 
-    git add -p src/twiss.f90
-
-  (with ``-p``, you can select individual chunks from the file to be added)
-
-- important: inspect the status and commit added changes to your local repository::
-
-    git diff --cached
-    git status
-
-- commit::
+Commit changes to your local repository::
 
     git commit -m "Implement awesome feature XYZ"
 
-- important: inspect your commit::
+The commit messages describes the change of the commit, starts with a verb and
+an uppercase letter. The first line should be no more than 80 characters. If
+you want to provide a more information (which is very welcome!), leave an empty
+line after the subject line, e.g.::
 
-    git show
+    Fuse twcpgo and twchgo routines
 
-- remove the previous commit from the history, but keep all the changes in the
-  working directory::
+    Both routines track optical functions. `tcpgo` tracks the most common
+    functions and `twchgo` tracks less common *chromatic* functions. By
+    tracking both independently was more error prone (no "single source of
+    truth") and meant that many computations had to be performed twice.
 
-    git reset
+    Resolves #735
 
-- check your history:
+The ``Resolves #NUM`` line can be used to automatically close issues on github
+upon merge.
 
-.. code-block:: bash
+**Important:** Regularly inspect your status, diff, log and last commit if they
+contain exactly the changes you intended, see `Inspection`_.
 
-    git log                         # commits of current branch
-    git log --all --graph           # all branches
 
-- if/when you want, publish your changes to github::
+Push your changes
+-----------------
+
+If/when you want, publish your changes to github::
 
     git push
 
-- go to the github website and create a pull request
 
-- in case of merge conflicts, see `Conflict resolution`_
+Create a pull-request
+---------------------
 
-- for history modifications, see `History alteration`_
+Go to the github website and create a pull request.
+
+In case of merge conflicts, see `Conflict resolution`_.
+
+For history modifications, see `History alteration`_.
 
 
 Comparison with SVN
@@ -401,6 +428,35 @@ problems:
 .. _book:               https://git-scm.com/book/en/v2
 .. _documentation:      https://git-scm.com/docs
 .. _crash course:       https://git-scm.com/course/svn.html
+
+
+Inspection
+==========
+
+Important: check differences between local files and index::
+
+    git diff
+
+Important: inspect the status before committing::
+
+    git diff --cached
+    git status
+
+Important: inspect your commit::
+
+    git show
+
+If needed: remove the previous commit from the history, but keep all the
+changes in the working directory::
+
+    git reset
+
+Check your history:
+
+.. code-block:: bash
+
+    git log                         # commits of current branch
+    git log --all --graph           # all branches
 
 
 Cloning
