@@ -4,19 +4,8 @@ that will cover the most common use cases:
 
 - `Concepts`_
 - `Cheat sheet`_
-
-- `Getting started (MAD-X)`_
-
-  - `Setup`_
-  - `Workflow`_
-
-- `Details`_
-
-  - `Getting help`_
-  - `Cloning`_
-  - `Forking`_
-  - `Remotes`_
-
+- `Workflow (MAD-X)`_
+- `Common operations`_
 - `Related topics`_
 
   - `Git internals`_
@@ -29,8 +18,8 @@ Concepts
 ~~~~~~~~
 
 Git is a *distributed* VCS (version control system), meaning that it has a very
-flexible approach to collaborating with one, many or even no other parties (see
-Remotes_). It is conceptually very different from the likes of CVS or SVN.
+flexible approach to collaborating with one, many or even no other parties
+(remotes). It is conceptually very different from the likes of CVS or SVN.
 Please forget everything that you know about SVN and carefully read the
 following table to understand the key concepts in git.
 
@@ -154,7 +143,7 @@ the performed action.
 +-------------------------+---------------------------------------------------+
 | ``stash``               | save local changes + ``reset --hard``             |
 +-------------------------+---------------------------------------------------+
-| ``stash drop``          | delete an item on the stash                       |
+| ``stash drop``          | delete an item from the stash (**DANGEROUS**)     |
 +-------------------------+---------------------------------------------------+
 | **Working with remotes (network access):**                                  |
 +-------------------------+---------------------------------------------------+
@@ -166,7 +155,7 @@ the performed action.
 +-------------------------+---------------------------------------------------+
 | ``clone``               | ``init + remote add + fetch + checkout``          |
 +-------------------------+---------------------------------------------------+
-| **Manage branches + foreign repositories:**                                 |
+| **Interact with foreign repositories:**                                     |
 +-------------------------+---------------------------------------------------+
 | ``remote``              | manage remotes (add, rm, rename, set-url)         |
 +-------------------------+---------------------------------------------------+
@@ -193,11 +182,20 @@ These can be useful in certain uncommon situations, for example when doing
 automated history rewrites or when writing your own subcommands.
 
 
-Getting started (MAD-X)
-~~~~~~~~~~~~~~~~~~~~~~~
+Workflow (MAD-X)
+~~~~~~~~~~~~~~~~
 
-Setup
-=====
+We employ the following workflow for MAD-X:
+
+0. `Fork the official MAD-X repository`_ onto your own github username
+1. `Create a new branch`_ for your feature/bugfix
+2. `Work on your branch`_ until the feature/bugfix is ready for inclusion
+3. `Push your changes`_ to your github
+4. `Create a pull-request`_ for inclusion into the official MAD-X repository
+
+
+Fork the official MAD-X repository
+==================================
 
 As a very first step, configure your name and email::
 
@@ -216,26 +214,8 @@ Clone your fork and add the official `MAD-X repository`_ as upstream::
 You're now ready to work on your local copy of the MAD-X repository.
 
 
-Workflow
-========
-
-We employ the following workflow for MAD-X:
-
-0. `Fork the official MAD-X repository`_ onto your own github username
-1. `Create a new branch`_ for your feature/bugfix
-2. `Work on your branch`_ until the feature/bugfix is ready for inclusion
-3. `Push your changes`_ to your github
-4. `Create a pull-request`_ for inclusion into the official MAD-X repository
-
-
-Fork the official MAD-X repository
-----------------------------------
-
-See Setup_ and Forking_.
-
-
 Create a new branch
--------------------
+===================
 
 First, make sure that your upstream is up-to-date::
 
@@ -255,7 +235,7 @@ Associate the branch to a branch on your github fork::
 
 
 Work on your branch
--------------------
+===================
 
 After making a coherent unit of changes, build *and test* your changes, and
 then add relevant changes to the INDEX::
@@ -265,7 +245,7 @@ then add relevant changes to the INDEX::
 Note that with the ``-p`` or ``-e`` options, you gain more fine grained control
 over what goes into the index.
 
-Commit changes to your local repository::
+Commit changes to your current branch in the local repository::
 
     git commit -m "Implement awesome feature XYZ"
 
@@ -276,10 +256,9 @@ line after the subject line, e.g.::
 
     Fuse twcpgo and twchgo routines
 
-    Both routines track optical functions. `tcpgo` tracks the most common
-    functions and `twchgo` tracks less common *chromatic* functions. By
-    tracking both independently was more error prone (no "single source of
-    truth") and meant that many computations had to be performed twice.
+    Tracking *common* and *chromatic* optical functions independently was more
+    error prone (no "single source of truth") and meant that many computations
+    had to be performed twice.
 
     Resolves #735
 
@@ -291,7 +270,7 @@ contain exactly the changes you intended, see `Inspection`_.
 
 
 Push your changes
------------------
+=================
 
 If/when you want, publish your changes to github::
 
@@ -299,17 +278,18 @@ If/when you want, publish your changes to github::
 
 
 Create a pull-request
----------------------
+=====================
 
-Go to the github website and create a pull request.
+Go to the github website and create a pull request. This creates a thread where
+further review and discussion can take place.
 
 In case of merge conflicts, see `Conflict resolution`_.
 
 For history modifications, see `History alteration`_.
 
 
-Details
-~~~~~~~
+Common operations
+~~~~~~~~~~~~~~~~~
 
 Getting help
 ============
