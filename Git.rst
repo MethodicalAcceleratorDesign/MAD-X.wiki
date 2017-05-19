@@ -8,8 +8,7 @@ that will cover the most common use cases:
 - `Getting started (MAD-X)`_
 
   - `Setup`_
-  - `Workflow`_ (most of what you will need in 5 minutes)
-  - `Comparison with SVN`_
+  - `Workflow`_
 
 - `Details`_
 
@@ -18,13 +17,12 @@ that will cover the most common use cases:
   - `Forking`_
   - `Remotes`_
 
-- `Advanced`_
-
-  - `Git internals`_
-
 - `Related topics`_
 
+  - `Git internals`_
+  - `Comparison with SVN`_
   - `Adding an SSH key`_
+  - `Settings and aliases`_
 
 
 Concepts
@@ -308,98 +306,6 @@ In case of merge conflicts, see `Conflict resolution`_.
 For history modifications, see `History alteration`_.
 
 
-Comparison with SVN
-===================
-
-The following is a non-comprehensive list of the most important concepts in
-git, mentioning a few differences to SVN. Taking a few minutes to understand
-this will make your life *a lot* easier down the road:
-
-- in git history is structured as a DAG (directed acyclic graph) of *commits*
-  rather than a linear series of revisions. This means that each commit can
-  have zero or more parents, but there are no commits who are direct or
-  indirect ancestors of itself.
-
-- git commits are labeled by their SHA1 hash rather than a revision number.
-
-- a *branch* or *tag* in git is a pointer to a commit. In comparison, SVN
-  doesn't have a true builtin concepts of branches but relies on conventions
-  upheld by the user instead. Branches and tags in SVN are created as copies
-  of a directory.
-
-- the main branch that corresponds to SVN's *trunk* is conventionally called
-  *master* in git.
-
-- git has an *index* or *staging area* that determines what goes into the next
-  commit. Changes are added to the index using the ``git add`` command. The
-  index defines the tree of the next commit.
-
-- in git everyone operates on their own repository and commits are created in
-  the local repository (``git commit``) rather than everyone working and
-  creating commits simultaneously on the same the repository. This means that
-  conflict resolution is only necessary when merging branches, not on every
-  commit.
-
-- git is a *distributed* VCS (version control system), meaning that it has a
-  very flexible approach to collaborating with one, many or even no other
-  parties (see Remotes_) – as opposed to SVN where you are usually bound to
-  exactly one upstream SVN server.
-
-- in git users *clone* the repository (``git clone``) which means that they
-  obtain not only the checked out source code, but fully-fledged copies of the
-  entire repository including its history and all branches. These clones can
-  function independently of the original repository. In SVN, users *checkout*
-  (``svn co``) a source code directory. Accessing the log or switching
-  branches requires network access.
-
-- You only access the network when you want to synchronize your work, i.e.
-  either publish your commits (``git push``) or retrieve new commits from the
-  server (``git fetch`` or ``git pull``). This means that in git most
-  operations are very fast compared to SVN.
-
-- git can be used without any local or remote server. You can turn arbitrary
-  directories into git repositories by typing ``git init`` and later add and
-  remove remotes fully dynamically.
-
-- git has very powerful mechanisms to rewrite history, i.e. one can freely
-  insert, drop, modify and even fuse commits before publishing them. However,
-  you should never do this with commits that have been seen or created by
-  others. Most importantly, never alter commits that have been merged to
-  *master*.
-
-
-This is summarized in the following table:
-
-+-------------------------+-------------------------+-------------------------+
-| Aspect                  | SVN                     | git                     |
-+=========================+=========================+=========================+
-| history structure       | linear                  | DAG                     |
-+-------------------------+-------------------------+-------------------------+
-| commit id               | revision number         | commit hash             |
-+-------------------------+-------------------------+-------------------------+
-| tags/branches           | copy of a directory     | pointer to a commit     |
-+-------------------------+-------------------------+-------------------------+
-| main branch             | *trunk*                 | *master*                |
-+-------------------------+-------------------------+-------------------------+
-| staging area            | no                      | yes                     |
-+-------------------------+-------------------------+-------------------------+
-| creating commits        | on server               | locally                 |
-+-------------------------+-------------------------+-------------------------+
-| conflict resolution     | on every commit         | only when merging       |
-+-------------------------+-------------------------+-------------------------+
-| server / remotes        | exactly one SVN server  | 0+, fully dynamic       |
-+-------------------------+-------------------------+-------------------------+
-| local data              | checkout (only files,   | fully fledged clone of  |
-|                         | only one branch)        | the entire repository   |
-+-------------------------+-------------------------+-------------------------+
-| network access          | most operations         | only for synchronizing  |
-+-------------------------+-------------------------+-------------------------+
-| history alteration      | static                  | yes, fully dynamic      |
-+-------------------------+-------------------------+-------------------------+
-
-You are also strongly encouraged to read more about `Git internals`_.
-
-
 Details
 ~~~~~~~
 
@@ -591,6 +497,174 @@ Contributing changes
 ====================
 
 
+
+Related topics
+~~~~~~~~~~~~~~
+
+Git internals
+=============
+
+The following is a very brief summary of some of the git internals that may
+help your understanding of git:
+
+- git *repositories* are a collection of *objects* stored inside the ``.git``
+  repository.
+
+- git *objects* consist of some blob of data and are referenced by their SHA-1
+  hash. The most important objects and their data blobs are:
+
+  - *file*: the file content
+  - *tree*: list of filenames + references to the corresponding objects
+  - *commit*:
+    - commit message, author, date and other metadata
+    - reference to the file tree
+    - references to parent commit(s)
+
+- note that this has the following important implications:
+
+  - commits are snapshots that have direct knowledge of the entire working
+    directory, they are not implemented changesets.
+  - since hashes are deterministic, commit IDs are deterministic based
+    contents, parents and other metadata, *and*:
+  - tree/file IDs are deterministic based on contents – which means that
+    identical files will only be stored once on disc
+  - using a cryptographic hash (more or less):
+
+    - ensures that it is computationally infeasible to generate cyclic
+      histories
+    - can be used to verify data integrity
+    - allows to detect attempts of tempering
+
+- git *branches* are just pointers (references to) to commits. As such,
+  branching is an extremely lightweight operation. (Compare this to SVN, where
+  a branch is a copy of a directory. Here, while creating and switching
+  branches are cheap operations as well, branches can lead to significant
+  overhead when checking out the entire repository including all branches and
+  tags.)
+
+- git has a garbage collector that can delete *objects* if they become
+  unreferenced for too long (e.g. more than a week). Objects referenced
+  directly or indirectly by a branch or tag will never be deleted by git.
+
+- As long as objects are not deleted they can always be checked out or
+  queried otherwise. ``git reflog`` is a useful tool to get the hashes of
+  commits that were deleted by accident.
+
+
+Comparison with SVN
+===================
+
+The following is a non-comprehensive list of the most important concepts in
+git, mentioning a few differences to SVN. Taking a few minutes to understand
+this will make your life *a lot* easier down the road:
+
+- in git history is structured as a DAG (directed acyclic graph) of *commits*
+  rather than a linear series of revisions. This means that each commit can
+  have zero or more parents, but there are no commits who are direct or
+  indirect ancestors of itself.
+
+- git commits are labeled by their SHA1 hash rather than a revision number.
+
+- a *branch* or *tag* in git is a pointer to a commit. In comparison, SVN
+  doesn't have a true builtin concepts of branches but relies on conventions
+  upheld by the user instead. Branches and tags in SVN are created as copies
+  of a directory.
+
+- the main branch that corresponds to SVN's *trunk* is conventionally called
+  *master* in git.
+
+- git has an *index* or *staging area* that determines what goes into the next
+  commit. Changes are added to the index using the ``git add`` command. The
+  index defines the tree of the next commit.
+
+- in git everyone operates on their own repository and commits are created in
+  the local repository (``git commit``) rather than everyone working and
+  creating commits simultaneously on the same the repository. This means that
+  conflict resolution is only necessary when merging branches, not on every
+  commit.
+
+- git is a *distributed* VCS (version control system), meaning that it has a
+  very flexible approach to collaborating with one, many or even no other
+  parties (see Remotes_) – as opposed to SVN where you are usually bound to
+  exactly one upstream SVN server.
+
+- in git users *clone* the repository (``git clone``) which means that they
+  obtain not only the checked out source code, but fully-fledged copies of the
+  entire repository including its history and all branches. These clones can
+  function independently of the original repository. In SVN, users *checkout*
+  (``svn co``) a source code directory. Accessing the log or switching
+  branches requires network access.
+
+- You only access the network when you want to synchronize your work, i.e.
+  either publish your commits (``git push``) or retrieve new commits from the
+  server (``git fetch`` or ``git pull``). This means that in git most
+  operations are very fast compared to SVN.
+
+- git can be used without any local or remote server. You can turn arbitrary
+  directories into git repositories by typing ``git init`` and later add and
+  remove remotes fully dynamically.
+
+- git has very powerful mechanisms to rewrite history, i.e. one can freely
+  insert, drop, modify and even fuse commits before publishing them. However,
+  you should never do this with commits that have been seen or created by
+  others. Most importantly, never alter commits that have been merged to
+  *master*.
+
+
+This is summarized in the following table:
+
++-------------------------+-------------------------+-------------------------+
+| Aspect                  | SVN                     | git                     |
++=========================+=========================+=========================+
+| history structure       | linear                  | DAG                     |
++-------------------------+-------------------------+-------------------------+
+| commit id               | revision number         | commit hash             |
++-------------------------+-------------------------+-------------------------+
+| tags/branches           | copy of a directory     | pointer to a commit     |
++-------------------------+-------------------------+-------------------------+
+| main branch             | *trunk*                 | *master*                |
++-------------------------+-------------------------+-------------------------+
+| staging area            | no                      | yes                     |
++-------------------------+-------------------------+-------------------------+
+| creating commits        | on server               | locally                 |
++-------------------------+-------------------------+-------------------------+
+| conflict resolution     | on every commit         | only when merging       |
++-------------------------+-------------------------+-------------------------+
+| server / remotes        | exactly one SVN server  | 0+, fully dynamic       |
++-------------------------+-------------------------+-------------------------+
+| local data              | checkout (only files,   | fully fledged clone of  |
+|                         | only one branch)        | the entire repository   |
++-------------------------+-------------------------+-------------------------+
+| network access          | most operations         | only for synchronizing  |
++-------------------------+-------------------------+-------------------------+
+| history alteration      | static                  | yes, fully dynamic      |
++-------------------------+-------------------------+-------------------------+
+
+You are also strongly encouraged to read more about `Git internals`_.
+
+
+Adding an SSH key
+=================
+
+If you plan to contribute, I recommend accessing the repository via SSH rather
+than HTTPS. This means that you will not have to enter your password on every
+push. If you haven't already, **create an SSH key**::
+
+    ssh-keygen -b 4096
+
+You can leave the password blank to store the key unencrypted (!) to your home
+folder. In this case, you won't need to enter password when pushing (in my
+opinion, if someone gets access to your harddrive, all your data is
+compromised anyway). If you dislike storing the key without further
+protection, you can enter a password and consider
+
+
+Copy the SSH public key (``cat ~/.ssh/config/id_rsa.pub``) and add it on your
+github settings_ page.
+
+.. _settings: https://github.com/settings/keys
+
+
 Settings and aliases
 ====================
 
@@ -662,80 +736,3 @@ and what they do:
     %C(yellow)%h%C(cyan)% an %C(green)(%ar)%C(red)%d%n\
     %C(white)%s%n\
 
-
-Advanced
-~~~~~~~~
-
-Git internals
-=============
-
-The following is a very brief summary of some of the git internals that may
-help your understanding of git:
-
-- git *repositories* are a collection of *objects* stored inside the ``.git``
-  repository.
-
-- git *objects* consist of some blob of data and are referenced by their SHA-1
-  hash. The most important objects and their data blobs are:
-
-  - *file*: the file content
-  - *tree*: list of filenames + references to the corresponding objects
-  - *commit*:
-    - commit message, author, date and other metadata
-    - reference to the file tree
-    - references to parent commit(s)
-
-- note that this has the following important implications:
-
-  - commits are snapshots that have direct knowledge of the entire working
-    directory, they are not implemented changesets.
-  - since hashes are deterministic, commit IDs are deterministic based
-    contents, parents and other metadata, *and*:
-  - tree/file IDs are deterministic based on contents – which means that
-    identical files will only be stored once on disc
-  - using a cryptographic hash (more or less):
-
-    - ensures that it is computationally infeasible to generate cyclic
-      histories
-    - can be used to verify data integrity
-    - allows to detect attempts of tempering
-
-- git *branches* are just pointers (references to) to commits. As such,
-  branching is an extremely lightweight operation. (Compare this to SVN, where
-  a branch is a copy of a directory. Here, while creating and switching
-  branches are cheap operations as well, branches can lead to significant
-  overhead when checking out the entire repository including all branches and
-  tags.)
-
-- git has a garbage collector that can delete *objects* if they become
-  unreferenced for too long (e.g. more than a week). Objects referenced
-  directly or indirectly by a branch or tag will never be deleted by git.
-
-- As long as objects are not deleted they can always be checked out or
-  queried otherwise. ``git reflog`` is a useful tool to get the hashes of
-  commits that were deleted by accident.
-
-
-Related topics
-~~~~~~~~~~~~~~
-
-Adding an SSH key
-=================
-
-If you plan to contribute, I recommend accessing the repository via SSH rather
-than HTTPS. This means that you will not have to enter your password on every
-push. If you haven't already, **create an SSH key**::
-
-    ssh-keygen -b 4096
-
-You can leave the password blank to store the key unencrypted (!) to your home
-folder. In this case, you won't need to enter password when pushing (in my
-opinion, if someone gets access to your harddrive, all your data is
-compromised anyway). If you dislike storing the key without further
-protection, you can enter a password and consider
-
-
-Copy the SSH public key (``cat ~/.ssh/config/id_rsa.pub``) and add it on your
-github settings_ page.
-
-.. _settings: https://github.com/settings/keys
