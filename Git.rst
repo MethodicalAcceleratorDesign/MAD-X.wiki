@@ -36,6 +36,104 @@ Concepts
 Cheat sheet
 ===========
 
+Rather than enforcing one opinionated work-flow, git has a lot of commands
+that can be used in a very modular fashion. While this may be confusing at
+first, you will find that most of it is quite natural to learn. We list the
+most common ones here.
+
+**Note:** Most git commands are *safe*, i.e. revertible. This means that they
+will either keep your changes in the working directory or fail, depending on
+the command and whether there will be conflicts between the local changes and
+the performed action.
+
++-------------------------+---------------------------------------------------+
+| Command                 | Purpose                                           |
++=========================+===================================================+
+| **Basic commands for working with a single repository:**                    |
++-------------------------+---------------------------------------------------+
+| ``init``                | create empty repository (``.git/``) in current    |
+|                         | directory                                         |
++-------------------------+---------------------------------------------------+
+| ``add``                 | copy changes: work-tree → index                   |
++-------------------------+---------------------------------------------------+
+| ``rm``                  | remove file from index + work-tree                |
++-------------------------+---------------------------------------------------+
+| ``commit``              | create commit: index → commit                     |
++-------------------------+---------------------------------------------------+
+| ``branch``              | manage branches (create, delete, rename, move)    |
++-------------------------+---------------------------------------------------+
+| ``tag``                 | manage tags (releases)                            |
++-------------------------+---------------------------------------------------+
+| ``merge``               | merge two or more branches: branch+ → commit      |
++-------------------------+---------------------------------------------------+
+| ``revert``              | create a commit to cancel the diff of a previous  |
+|                         | commit (safe)                                     |
++-------------------------+---------------------------------------------------+
+| ``config``              | change settings                                   |
++-------------------------+---------------------------------------------------+
+| **Informational commands:**                                                 |
++-------------------------+---------------------------------------------------+
+| ``help``                | get help about a topic or command                 |
++-------------------------+---------------------------------------------------+
+|  ``status``             | show status of work-tree + index                  |
++-------------------------+---------------------------------------------------+
+| ``log``                 | show history                                      |
++-------------------------+---------------------------------------------------+
+| ``diff``                | show diff between work-tree, index, commits       |
++-------------------------+---------------------------------------------------+
+| ``show``                | show info about a commit                          |
++-------------------------+---------------------------------------------------+
+| **Commands that can be dangerous:**                                         |
++-------------------------+---------------------------------------------------+
+| ``reset``               | usually: clear index, move current branch pointer |
+|                         | (safe) **OR:**                                    |
++-------------------------+---------------------------------------------------+
+| ``reset --hard``        | also: overwrite local changes (**DANGEROUS**)     |
++-------------------------+---------------------------------------------------+
+| ``checkout COMMIT``     | move `HEAD` and checkout files (safe!) **OR:**    |
++-------------------------+---------------------------------------------------+
+| ``checkout -- FILE``    | overwrite local changes (**DANGEROUS**)           |
++-------------------------+---------------------------------------------------+
+| ``stash``               | save local changes + ``reset --hard``             |
++-------------------------+---------------------------------------------------+
+| ``stash drop``          | delete an item on the stash                       |
++-------------------------+---------------------------------------------------+
+| **Working with remotes (network access):**                                  |
++-------------------------+---------------------------------------------------+
+| ``fetch``               | download data: remote → ``.git/``                 |
++-------------------------+---------------------------------------------------+
+| ``push``                | upload data: ``.git/`` → remote                   |
++-------------------------+---------------------------------------------------+
+| ``pull``                | ``fetch + merge``                                 |
++-------------------------+---------------------------------------------------+
+| ``clone``               | ``init + remote add + fetch + checkout``          |
++-------------------------+---------------------------------------------------+
+| **Manage branches + foreign repositories:**                                 |
++-------------------------+---------------------------------------------------+
+| ``remote``              | manage remotes (add, rm, rename, set-url)         |
++-------------------------+---------------------------------------------------+
+| ``submodule``           | manage submodules (add, rm, update)               |
++-------------------------+---------------------------------------------------+
+| ``subtree``             | manage subtrees                                   |
++-------------------------+---------------------------------------------------+
+| **Editting history:**                                                       |
++-------------------------+---------------------------------------------------+
+| ``commit --amend``      | *index* → previous *commit*                       |
++-------------------------+---------------------------------------------------+
+| ``cherry-pick``         | apply existing commit at current location         |
++-------------------------+---------------------------------------------------+
+| ``rebase``              | rewrite history (reorder, modify, merge, insert   |
+|                         | or drop commits)                                  |
++-------------------------+---------------------------------------------------+
+| ``filter-branch``       | apply changes to all existing commits             |
++-------------------------+---------------------------------------------------+
+
+**Note:** These commands are examples of so called *porcelain* commands,
+meaning they are comfortable for regular use. There is another set of so
+called *plumbing* commands that allow a lower level access to git internals.
+These can be useful in certain uncommon situations, for example when doing
+automated history rewrites or when writing your own subcommands.
+
 
 Setup
 =====
