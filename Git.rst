@@ -6,6 +6,10 @@ that will cover the most common use cases:
 - `Cheat sheet`_
 - `Workflow (MAD-X)`_
 - `Common operations`_
+
+  - `Getting help`_
+  - `Inspection`_
+
 - `Related topics`_
 
   - `Git internals`_
@@ -120,13 +124,17 @@ the performed action.
 +-------------------------+---------------------------------------------------+
 | ``help``                | get help about a topic or command                 |
 +-------------------------+---------------------------------------------------+
-|  ``status``             | show status of work-tree + index                  |
+| ``status``              | show general status                               |
 +-------------------------+---------------------------------------------------+
 | ``log``                 | show history                                      |
 +-------------------------+---------------------------------------------------+
 | ``diff``                | show diff between work-tree, index, commits       |
 +-------------------------+---------------------------------------------------+
 | ``show``                | show info about a commit                          |
++-------------------------+---------------------------------------------------+
+| ``blame``               | show who commited what, when                      |
++-------------------------+---------------------------------------------------+
+| ``bisect``              | find the commit that introduced a bug             |
 +-------------------------+---------------------------------------------------+
 | **Commands that can be dangerous:**                                         |
 +-------------------------+---------------------------------------------------+
@@ -301,9 +309,6 @@ by typing:
 
     git help COMMAND
 
-    # e.g.:
-    git help commit
-
 Note that git also has great official online resources such as tutorials and
 comprehensive documentation that you should absolutely refer to in case of
 problems:
@@ -321,30 +326,31 @@ problems:
 Inspection
 ==========
 
-Important: check differences between local files and index::
+There are multiple ways to query information about the current
+branch/work-tree/commit/history and so on. This is **especially important
+directly before and after committing**:
 
-    git diff
++---------------------------+-------------------------------------------------+
+| command                   | what it shows                                   |
++===========================+=================================================+
+| ``git status``            | general status                                  |
++---------------------------+-------------------------------------------------+
+| ``git diff``              | differences between local files and index       |
++---------------------------+-------------------------------------------------+
+| ``git diff --cached``     | differences between index and previous commit   |
++---------------------------+-------------------------------------------------+
+| ``git show [COMMIT]``     | commit message + diff                           |
++---------------------------+-------------------------------------------------+
+| ``git log [BRANCH]``      | commit history of branch                        |
++---------------------------+-------------------------------------------------+
+| ``git log --all``         | commit history of all branches                  |
++---------------------------+-------------------------------------------------+
+| ``git log --graph``       | graph structure of history                      |
++---------------------------+-------------------------------------------------+
+| ``git blame FILE``        | which line was changed last when, in which      |
+|                           | commit and by whom                              |
++---------------------------+-------------------------------------------------+
 
-Important: inspect the status before committing::
-
-    git diff --cached
-    git status
-
-Important: inspect your commit::
-
-    git show
-
-If needed: remove the previous commit from the history, but keep all the
-changes in the working directory::
-
-    git reset
-
-Check your history:
-
-.. code-block:: bash
-
-    git log                         # commits of current branch
-    git log --all --graph           # all branches
 
 
 Cloning
@@ -431,9 +437,6 @@ concept of branches is not natively supported by the VCS.
 
 Branching and tagging in git are extremely lightweight operations (creating a
 pointer).
-
-
-
 
 
 Conflict resolution
