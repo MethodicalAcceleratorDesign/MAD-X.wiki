@@ -18,7 +18,6 @@ that will cover the most common use cases:
 
 - `Advanced`_
 
-  - `Compared to SVN`_
   - `Git internals`_
 
 - `Related topics`_
@@ -31,6 +30,64 @@ Getting started
 
 Concepts
 ========
+
+Git is a *distributed* VCS (version control system) and conceptually very
+different from the likes of CVS or SVN. Please forget everything that you know
+about SVN and carefully read the following table to understand the key concepts
+in git.
+
++-------------------------+---------------------------------------------------+
+| Concept                 | Meaning                                           |
++=========================+===================================================+
+| *work-tree*             | the files actually present in your filesystem (at |
+|                         | the top level where also the ``.git`` folder is)  |
++-------------------------+---------------------------------------------------+
+| *repository*            | storage of *objects* and *references* to *objects*|
+|                         | (stored in ``.git/`` folder)                      |
++-------------------------+---------------------------------------------------+
+| *reference*             | SHA-1 hash of the *object* payload                |
++-------------------------+---------------------------------------------------+
+| *object*                | can be *file*, *tree* or *commit*                 |
++-------------------------+---------------------------------------------------+
+| *file*                  | payload: contents of a file                       |
++-------------------------+---------------------------------------------------+
+| *tree*                  | payload: list of names, plus *references* to the  |
+|                         | corresponding *files* and *subtrees*              |
++-------------------------+---------------------------------------------------+
+| *commit*                | payload: message, author, date, reference to tree,|
+|                         | reference to parent(s), other metadata            |
++-------------------------+---------------------------------------------------+
+| *history*               | set of all *commits* that are ancestors of a      |
+|                         | *commit* (DAG = directed acyclic graph)           |
++-------------------------+---------------------------------------------------+
+| *branch*                | *reference* to *commit*                           |
++-------------------------+---------------------------------------------------+
+| *index* (*staging area*)| virtual *tree* that will become the tree of the   |
+|                         | next *commit*                                     |
++-------------------------+---------------------------------------------------+
+| *stash*                 | temporary storage for changes, can be stacked     |
++-------------------------+---------------------------------------------------+
+| *remote*                | a related repository located elsewhere on the     |
+|                         | network or filesystem                             |
++-------------------------+---------------------------------------------------+
+| *merge*                 | joining multiple branches                         |
++-------------------------+---------------------------------------------------+
+
+At this point, take a few minutes and think about the following questions:
+
+- what is a repository and how does it differ from a working-tree?
+- will all changes in the work-tree automatically be part of the next commit?
+- is it an expensive operation to create a branch?
+- is there a need for a dedicated upstream repository?
+- is it possible to have remote repositories that have no commits in common?
+- why should the history be a DAG and how is this property enforced on a
+  technical level?
+- is a commit represented internally as a snapshot of the files or as a diff?
+- if a file with the same data is present in two commits, is it stored twice on
+  disk?
+
+You can check your understanding by referring to the section about `Git
+internals`_.
 
 
 Cheat sheet
