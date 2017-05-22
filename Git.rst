@@ -1,29 +1,9 @@
 For users not familiar with git, we provide some references and a cheat sheet
 that will cover the most common use cases:
 
-
-- `Concepts`_
-- `Cheat sheet`_
-- `Workflow (MAD-X)`_
-- `Common operations`_
-
-  - `Getting help`_
-  - `Inspection`_
-  - `Cloning`_
-  - `Referring to commits`_
-  - `Branching & Tagging`_
-  - `Remotes`_
-  - `Merging`_
-  - `Conflict resolution`_
-  - `History alteration`_
-  - `Bisecting`_
-
-- `Related topics`_
-
-  - `Git internals`_
-  - `Comparison with SVN`_
-  - `Adding an SSH key`_
-  - `Settings and aliases`_
+.. contents::
+   :depth: 2
+   :local:
 
 
 Concepts
