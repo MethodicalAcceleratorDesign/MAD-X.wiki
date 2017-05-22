@@ -28,7 +28,7 @@ following table to understand the key concepts in git.
 +-------------------------+---------------------------------------------------+
 | *object reference*      | SHA-1 hash of the *object* payload                |
 +-------------------------+---------------------------------------------------+
-| *object*                | can be *blob*, *tree* or *commit*                 |
+| *object*                | most important: *blob*, *tree*, *commit*          |
 +-------------------------+---------------------------------------------------+
 | *object: blob*          | payload: contents of a file                       |
 +-------------------------+---------------------------------------------------+
@@ -441,12 +441,14 @@ Branching & Tagging
 Branches are diverging lines of development, for example for bug fixes or new
 features that can later be merged, see `Merging`_.
 
-In git a branch or tag is merely a pointer, i.e. *reference*, to a commit.
-Creating a branch is an extremely lightweight, atomic operation and involves
-no file copying. When on a branch the reference and creating a new commit
-(``git commit``) the reference is automatically advanced. It is not necessary
-to have an active branch. In this case you operate in so called *detached
-HEAD* mode.
+In git a branch is merely a pointer, i.e. *reference*, to a commit. Creating
+a branch is an extremely lightweight, atomic operation and involves no file
+copying. When on a branch the reference and creating a new commit (``git
+commit``) the reference is automatically advanced. It is not necessary to have
+an active branch. In this case you operate in so called *detached HEAD* mode.
+
+Similar to branches, *tags* (releases) in git point to a specified commit, but
+can hold additional metadata, like commits.
 
 Note that this is very different from SVN which doesn't have a true builtin
 concepts of branches – but relies on conventions upheld by the user instead:
