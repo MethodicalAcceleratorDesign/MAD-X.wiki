@@ -28,9 +28,9 @@ following table to understand the key concepts in git.
 +-------------------------+---------------------------------------------------+
 | *object reference*      | SHA-1 hash of the *object* payload                |
 +-------------------------+---------------------------------------------------+
-| *object*                | can be *file*, *tree* or *commit*                 |
+| *object*                | can be *blob*, *tree* or *commit*                 |
 +-------------------------+---------------------------------------------------+
-| *object: file*          | payload: contents of a file                       |
+| *object: blob*          | payload: contents of a file                       |
 +-------------------------+---------------------------------------------------+
 | *object: tree*          | payload: list of names, plus *references* to the  |
 |                         | corresponding *files* and *subtrees*              |
