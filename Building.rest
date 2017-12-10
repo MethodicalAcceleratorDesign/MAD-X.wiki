@@ -1,9 +1,15 @@
-The recommended build tool for MAD-X is ``make``. To build 
+The recommended build tool for MAD-X is ``make`` and the reference documentation is http://cern.ch/madx/development.html.
+
+The recommended targets are, according to your platform::
+
+  make madx-linux64-gnu 
+  make madx-macosx64-gnu 
+  make madx-win64-gnu             (requires MSYS2 and MinGW-w64)
 
 For makefile documentation, please read make/README.
 For information and bug report, please contact mad@cern.ch
 
-See below for examples of using madx Makefile (see also make/README):
+See below customised examples using madx Makefile (see also make/README):
   - toggle yes/no flags to set up your configuration
   - by default madx uses the fortran compiler for linking (i.e. LD = FC)
   - note that gfortran 4.4 or higher is required to compile madx
