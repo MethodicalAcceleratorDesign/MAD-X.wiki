@@ -5,7 +5,7 @@ Documentation
 
 - Building_
 - Git_
-- PTC_Algos_
+- PTC_Algos link:http://google.com[Google Home]
 
 .. _Building: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Building
 .. _Git:  https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Git
