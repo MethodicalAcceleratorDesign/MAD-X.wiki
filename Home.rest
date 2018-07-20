@@ -3,7 +3,7 @@ Welcome to the MAD-X wiki!
 Documentation
 ~~~~~~~~~~~~~
 
-goo/link:http://google.com[Google Home]
+goo/link:https://google.com[GoogleHome]
 
 - Building_
 - Git_
