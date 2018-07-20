@@ -9,5 +9,5 @@ Documentation
 
 .. _Building: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Building
 .. _Git:  https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Git
-.. _PTC_Algos: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Documentation-of-PTC-algorithms [PTC algorithms and code descriptions]
+.. _PTC_Algos:https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Documentation-of-PTC-algorithms["PTC algorithms and code descriptions"]
 
