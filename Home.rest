@@ -3,9 +3,11 @@ Welcome to the MAD-X wiki!
 Documentation
 ~~~~~~~~~~~~~
 
+link:http://google.com[Google Home]
+
 - Building_
 - Git_
-- PTC_Algos link:http://google.com[Google Home]
+- PTC_Algos 
 
 .. _Building: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Building
 .. _Git:  https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Git
