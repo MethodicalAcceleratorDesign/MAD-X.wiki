@@ -9,4 +9,5 @@ Documentation
 
 .. _Building: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Building
 .. _Git:  https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Git
-.. _PTC algorithms and code descriptions: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Documentation-of-PTC-algorithms
+.. [PTC algorithms and code descriptions: ](https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Documentation-of-PTC-algorithms "Google's Homepage")
+
