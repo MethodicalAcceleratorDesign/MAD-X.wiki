@@ -5,7 +5,7 @@ Documentation
 
 - Building_
 - Git_
-- PTC_Algo_
+- PTC algorithms and code descriptions
 
 .. _Building: https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Building
 .. _Git:  https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Git
