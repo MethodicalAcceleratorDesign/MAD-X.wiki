@@ -3,7 +3,6 @@ Welcome to the MAD-X wiki!
 Documentation
 ~~~~~~~~~~~~~
 
-search/link:https://ecosia.org[Ecosia]
 
 - Building_
 - Git_
