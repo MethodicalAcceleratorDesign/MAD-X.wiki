@@ -1,4 +1,10 @@
-Initialization is done in subroutine `initmap`
+Initialization is done in subroutine `initmap` that is contained in subroutine ptc_twiss
+
+The A_ map is inside variable A_script_probe in its field A_script_probe%x
+A_script_probe is
+* define in the scope of subroutine `ptc_twiss`
+* of type probe_8
+ 
 
 There are 2 use cases
 1. Transfer lines with provided initial parameters
@@ -23,13 +29,24 @@ There are 2 use cases
       * For longitudinal beta and alpha
     
     * Beta and alpha is scaled with the reference momentum
-    ```Fortran 
+    ```Fortran
        do i=1,c_%nd
          be(i)= beta(i)/(1_dp+orbit(5))
          al(i)=alpha(i)/(1_dp+orbit(5))
       enddo
     ```
-    
+    * 
+
+    ```Fortran
+      A_script_probe%x=orbit
+
+      do i=1,c_%nd
+         A_script_probe%x(2*i-1)= orbit(2*i-1) + sqrt(be(i)) * morph((one.mono.(2*i-1))    )
+         A_script_probe%x(2*i)  = orbit(2*i)   + (one/sqrt(be(i)) * &
+              (morph(  (one.mono.(2*i)) )-(al(i)) * morph((one.mono.(2*i-1)))))
+  enddo
+
+```
     
 
 
