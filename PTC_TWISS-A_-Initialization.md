@@ -18,9 +18,9 @@ There are 2 use cases
     
     It is implemented in subroutine `readinitialtwiss`.
     * It reads the arguments passed to `ptc_twiss` 
-    * * Orbit
-    * * For transverse planes beta, alpha, dispersion
-    * * For longitudinal beta and alpha
+      * Orbit
+      * For transverse planes beta, alpha, dispersion
+      * For longitudinal beta and alpha
     
     * Beta and alpha is scaled with the reference momentum
     ```Fortran 
