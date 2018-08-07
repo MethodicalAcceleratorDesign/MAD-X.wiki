@@ -18,16 +18,15 @@ There are 2 use cases
     
     It is implemented in subroutine `readinitialtwiss`.
     * It reads the arguments passed to `ptc_twiss` 
-    ** Orbit
-    ** For transverse planes beta, alpha, dispersion
-    ** For longitudinal beta and alpha
+    * * Orbit
+    * * For transverse planes beta, alpha, dispersion
+    * * For longitudinal beta and alpha
     
     * Beta and alpha is scaled with the reference momentum
     ```Fortran 
        do i=1,c_%nd
          be(i)= beta(i)/(1_dp+orbit(5))
          al(i)=alpha(i)/(1_dp+orbit(5))
-         !print*, 'be ', be(i), ' beta', beta(i)
       enddo
     ```
     
