@@ -1,4 +1,4 @@
-PTC_TWISS tracks A_ map
+PTC_TWISS tracks A_ map.
 A_ is a map that transforms phase space shapes (in purely linear case ellipses) into circles.
 
 * [A_ Initialization])()
