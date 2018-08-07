@@ -35,11 +35,12 @@ There are 2 use cases
          al(i)=alpha(i)/(1_dp+orbit(5))
       enddo
     ```
-    * 
-
+    
+* Orbit is put as constant part of the map
     ```Fortran
-      A_script_probe%x=orbit
-
+      A_script_probe%x=orbit ```
+* The polynomials for each of transverse variables are built as follows
+    ```Fortran
       do i=1,c_%nd
          A_script_probe%x(2*i-1)= orbit(2*i-1) + sqrt(be(i)) * morph((one.mono.(2*i-1))    )
          A_script_probe%x(2*i)  = orbit(2*i)   + (one/sqrt(be(i)) * &
