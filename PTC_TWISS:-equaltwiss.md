@@ -11,9 +11,9 @@ equaltwiss subroutine.
 For simplicity the matrix notation is used above.
 The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be
 
-'''
+```
 x = y
-'''
+```
 
 aaa
 
