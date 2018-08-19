@@ -12,7 +12,8 @@ For simplicity the matrix notation is used above.
 The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be
 
 ```
-A_(1).sub.'100000'*A_(1).sub.'100000' + A_(1).sub.'010000'*A_(1).sub.'010000'
+A_(1).sub.'100000'*A_(1).sub.'100000' +  
+    A_(1).sub.'010000'*A_(1).sub.'010000'
 ```
 
 
@@ -57,10 +58,9 @@ For 4D of course there is no dispersion.
 
     Here it is more complicated because the 5th coordinate is changing
     due to the synchrotron motion and one needs to average over all the momenta.
-    Analitical algorithm does not exist. It is approximation using the so called stroboscopic average. The algorithm is due to Chao and Sands
+    Analytical algorithm does not exist. It is approximation using the so called stroboscopic average. The algorithm is due to Chao and Sands
     See the following docs:
     http://iopscience.iop.org/1748-0221
-
 
     It is implemented in subroutine dispersion6D
     It uses 3 Iaa matrices that are precomputed in ptc_twiss initialisation in routine initIaaMatrix
@@ -68,19 +68,19 @@ For 4D of course there is no dispersion.
     * It is inverted and stored in amatrix_inv
     * H matrices are computed as
     > H(n) = (amatrix*Iaa(n))*amatrix_inv
-    
+
     where n = 1,2,3
 
-    Dispersion than is 
-    
+    Dispersion than is
+
     > disp(n) = Ha(n,5,3)/Ha(5,5,3)
 
-3. Phase advance is calculated as,
+3. Phase advances are calculated as,
    > mu1 =  atan2(A_(1,2),A_(1,1))/twopi, <br>
      mu2 =  atan2(A_(3,2),A_(3,1))/twopi, <br>
      mu2 =  atan2(A_(6,2),A_(6,1))/twopi.
 
-  The way the A_ is initialised does not give random value for initial phase advances. Therefore delta of phase needs to be evaluated at each step and added to the phase variable.
+  The way the A_ is initialised does not assure any  initial value phase advances. Therefore delta of phase needs to be evaluated at each step and added to the phase variable.
   * if result of atan2 is negative then it is made positive by adding 1
   * difference w.r.t.  phase at the previous element (kept in array testold) is computed
   * the difference is added to phase
@@ -90,18 +90,20 @@ The equation corresponds to derivative of give variable.
 For example,
 
 beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2)
-'''
+```
 d(beta11)/dp = d(A_(1,1))/dp * A_(1,1) + A_(1,1)*d(A_(1,1))/dp + ...
-'''
+
 d(A_(1,1))/dp == A_(1).sub.'100010'
+```
 
 Result is stored in array beta_p, alfa_p, gama_p
 
 For dispersion up to order 4 is available, which in the icase=5 it trivial.
 For example, 3rd order dispersion, which is d(X)^4/d^4p, is
-'''
+```
 s1%disp_p3(1) = 4.0*3.0*2.0*(A_script(1).sub.'000040')
-'''
+```
+
 4 3 2 of course is to take out factorial to obtain value of the partial derivative.
 
 There is an implementation of the 2nd order disperison for 6D, that worked for old PTC, but I am afraid that with the new one it is not correct anymore.

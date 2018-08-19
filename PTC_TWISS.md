@@ -13,4 +13,3 @@ A_ is a map that transforms phase space shapes (in purely linear case ellipses) 
 
   It also calculates Edwards-Teng parameters. It was already in the code
   when I came. Comment says "Lebedev formula", I never investigated that.
-  
