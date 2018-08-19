@@ -3,13 +3,15 @@ equaltwiss subroutine.
 
 
 1. Linear parameters beta, alpha and gamma are calculated as follows:
-
+'''
 beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2)
 alfa11 = -(A_(1,1)*A_(2,1) + A_(1,2)*A_(2,2))
 gama11 =   A_(2,1)*A_(2,1) + A_(2,2)*A_(2,2)
+'''
 
 For simplicity the matrix notation is used above.
 The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be
+
 '''
 A_(1).sub.'100000'*A_(1).sub.'100000' + A_(1).sub.'010000'*A_(1).sub.'010000'
 '''
