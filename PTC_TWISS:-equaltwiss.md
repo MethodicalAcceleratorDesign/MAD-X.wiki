@@ -12,7 +12,7 @@ For simplicity the matrix notation is used above.
 The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be
 
 '''
-A_(1).sub.'100000'*A_(1).sub.'100000' + A_(1).sub.'010000'*A_(1).sub.'010000'
+A_(1).sub.\'100000\'*A_(1).sub.\'100000\' + A_(1).sub.\'010000'*A_(1).sub.\'010000\'
 '''
 
 
