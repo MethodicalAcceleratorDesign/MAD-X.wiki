@@ -3,7 +3,7 @@ equaltwiss subroutine.
 
 
 1. Linear parameters beta, alpha and gamma are calculated as follows:
-> beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2) 
+> beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2)  <br>
 > alfa11 = -(A_(1,1)*A_(2,1) + A_(1,2)*A_(2,2))
 > gama11 =   A_(2,1)*A_(2,1) + A_(2,2)*A_(2,2)
 
