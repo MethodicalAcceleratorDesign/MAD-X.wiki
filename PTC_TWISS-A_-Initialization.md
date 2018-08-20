@@ -1,13 +1,10 @@
 Initialization is done in subroutine `initmap` that is contained in subroutine ptc_twiss
 
-The A_ map is inside variable A_script_probe in its field A_script_probe%x
-A_script_probe is
-* define in the scope of subroutine `ptc_twiss`
-* of type probe_8
-
+The A_ map is inside variable A_script_probe as its field A_script_probe%x  .
+A_script_probe is of of type ```probe_8``` and it is defined in the scope of subroutine ```ptc_twiss```
 
 There are 2 use cases
-1. Transfer lines with provided initial parameters
+1. Transfer lines with provided initial parameters:
    1. Initialisation with Twiss parameters (beta, alpha and dispersion)
    2.  A_ linear coefficients are read from a table, enabled with option `initial_ascript_manual=true`
    3.  option `initial_matrix_manual=true`
@@ -19,8 +16,9 @@ There are 2 use cases
 ## Transfer lines with provided initial parameters
 
 1. Initialisation with Twiss parameters (beta and alpha)
-    It is activated when `betx` and `bety` passed to `ptc_twiss` are bigger than zero and all options `initial_*`
-    are false.
+    It is activated when `betx` and `bety` passed to
+    `ptc_twiss` are bigger than zero and all the options
+    `initial_*` are false.
 
     It is implemented in subroutine `readinitialtwiss`.
     * It reads the arguments passed to `ptc_twiss`

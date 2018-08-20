@@ -3,17 +3,17 @@ Implemented in subroutine ```oneTurnSummary```.
 The global parameters of a ring are extracted from the normal form decomposition of the obtained one turn map.
 
 First, one turn map is converted to type ```c_damap```, which is complex DA map, using simple assign operation
-```
+```Fortran
 c_Map = oneTurnMap
 ```
 
 The normal form is done using PTC Subroutine
-```
+```Fortran
  call  c_normal(c_Map,theNormalForm)
 ```
 
 The type ```c_normal_form``` contains several fields
-```
+```Fortran
 TYPE c_normal_form
     type(c_damap) a1   !@1 brings to fix point at least linear
     type(c_damap) a2   !@1 linear normal form
@@ -39,7 +39,7 @@ END TYPE c_normal_form
    Here, depending on the flag ```TIME```, one of these parameters is directly obtained and the other one needs to be calculated from it.
    * ```TIME = true```: phase slip factor directly in the one turn map:
        * 5D
-   ```
+   ```Fortran
    ! 5/6 swap MADX/PTC
    sd = -1.0*(oneTurnMap%x(6).sub.fo(5,:))
    do i=1,4
@@ -50,7 +50,7 @@ END TYPE c_normal_form
    alpha_c = one / gammaRelativistic**2 + eta_c
    ```
        * 56D
-   ```
+   ```Fortran
    type(c_damap) :: yy
    yy%n = 6
    do i=1,6
@@ -76,7 +76,7 @@ END TYPE c_normal_form
   ```
 * ```TIME = false```
     * 5D and 6D
-    ```
+    ```Fortran
     ! 5/6 swap MADX/PTC
     sd = -1.0*(oneTurnMap%x(6).sub.fo(5,:))
     do i=1,4
@@ -86,7 +86,7 @@ END TYPE c_normal_form
     eta_c = alpha_c - one / gammaRelativistic**2
     ```
     * 56D
-    ```
+    ```Fortran
     yy%n = 6
     do i=1,6
       yy%v(i) = oneTurnMap%x(i)%t
@@ -102,10 +102,28 @@ END TYPE c_normal_form
     gamma_tr = one / sqrt(alpha_c)
     ```
 * Tunes  
-  They are extracted from ```ker``` field of the normal form.
-  First, it needs to be flattened
+  They are extracted from `ker` field of the normal form.
+  First, it needs to be flattened, because `ker` is factorised, meaning that each order is stored as a separate map.
   ```
   vf_kernel=0
   call flatten_c_factored_lie(theNormalForm%ker,vf_kernel)
   ```
-  that is Vector Field Kernel.
+  that is Vector Field Kernel. This complex map and its
+   * complex part is tune (amplitude dependent rotation)
+   * damping coefficients
+  The monomials are peculiar because they have extra order for the variable they correspond to. So horizontal tune is
+  ```
+  vf_kernel%v(1).sub.'1000'
+  ```
+  The vertical one
+  ```
+  vf_kernel%v(1).sub.'0010'
+  ```
+  And chromaticities
+  ```
+  vf_kernel%v(1).sub.'10001'
+  vf_kernel%v(3).sub.'00101'
+  ```
+  The variables have units of radians, so the code takes minus imaginary part and divides by 2&pi;. It is implemented in function `tuneFromComplexVF`.  
+  *Note that chromaticities can not be calculated in 6D because
+  `deltap` is a phase-space variable and not an external parameter.*

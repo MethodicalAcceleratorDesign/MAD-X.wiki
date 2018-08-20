@@ -9,7 +9,7 @@ equaltwiss subroutine.
 
 For simplicity the matrix notation is used above.
 The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be   
-```
+```Fortran
 A_(1).sub.'100000'*A_(1).sub.'100000' +  
     A_(1).sub.'010000'*A_(1).sub.'010000'
 ```
@@ -17,7 +17,7 @@ A_(1).sub.'100000'*A_(1).sub.'100000' +
 
 It is implemented using these 2 loops
 
-```
+```Fortran
 do i=1,c_%nd2-2*ndel
    do jj=i,c_%nd2-2*ndel
       do k=1,c_%nd-ndel
@@ -47,7 +47,7 @@ For 4D of course there is no dispersion.
     1. 5D
 
     The 5th coordinate is a parameter, so coefficient of the 5th variable is dispersion:
-    ```
+    ```Fortran
     DX  == disp1 = A_(1).sub.'000010'
     DPX == disp2 = A_(2).sub.'000010'
     ```
