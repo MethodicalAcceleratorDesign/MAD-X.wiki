@@ -1,7 +1,7 @@
 * Building
     - Item A1
 * [PTC alogorithms and code descriptions](Documentation-of-PTC-algorithms)
-    - [PTC TWiss](PTC_TWISS)
+    - [PTC Twiss](PTC_TWISS)
         - [A_ Initialization](PTC_TWISS-A_-Initialization)
         - [equaltwiss ](PTC_TWISS-equaltwiss)
         - [puttwisstable](PTC_TWISS-puttwisstable)
