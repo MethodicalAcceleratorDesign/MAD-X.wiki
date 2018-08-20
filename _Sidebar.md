@@ -1,6 +1,12 @@
 * Building
     - Item A1
-* Item B
-    - Item B1
-    - Item B2
-* [PTC alogorithms and code descriptions](https://github.com/MethodicalAcceleratorDesign/MAD-X/wiki/Documentation-of-PTC-algorithms)
+* [PTC alogorithms and code descriptions](Documentation-of-PTC-algorithms)
+    - [PTC TWiss](PTC_TWISS)
+        - [A_ Initialization](PTC_TWISS-A_-Initialization)
+        - [equaltwiss ](PTC_TWISS-equaltwiss)
+        - [puttwisstable](PTC_TWISS-puttwisstable)
+        - [putusertable](PTC_TWISS-putusertable)
+        - [Summary Ring (basic normal analysis)](PTC_TWISS-GlobalRingParams)
+            - [Full normal](PTC_TWISS-Normal)
+        - [Summary Single Pass](PTC_TWISS-OnePassSummary)
+
