@@ -7,10 +7,8 @@ equaltwiss subroutine.
 > alfa11 = -(A_(1,1)*A_(2,1) + A_(1,2)*A_(2,2)) <br>
 > gama11 =   A_(2,1)*A_(2,1) + A_(2,2)*A_(2,2)
 
-
 For simplicity the matrix notation is used above.
-The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be
-
+The first index corresponds to polynomial number, the second to coefficient next to variable. In the code beta11 would be   
 ```
 A_(1).sub.'100000'*A_(1).sub.'100000' +  
     A_(1).sub.'010000'*A_(1).sub.'010000'
@@ -43,7 +41,7 @@ do i=1,c_%nd
 enddo
 ```
 
-2. Linear dispersion: there different algorithms for 5D and 6D.
+2. Linear dispersion: there different algorithms for 5D and 6D.  
 For 4D of course there is no dispersion.
 
     1. 5D
@@ -80,31 +78,30 @@ For 4D of course there is no dispersion.
      mu2 =  atan2(A_(3,2),A_(3,1))/twopi, <br>
      mu2 =  atan2(A_(6,2),A_(6,1))/twopi.
 
-  The way the A_ is initialised does not assure any  initial value phase advances. Therefore delta of phase needs to be evaluated at each step and added to the phase variable.
+  The way the A_ is initialised does not assure any  initial value of phase advance. Therefore, delta of phase needs to be evaluated at each step and added to the phase variable. The calculation goes as follows:
   * if result of atan2 is negative then it is made positive by adding 1
   * difference w.r.t.  phase at the previous element (kept in array testold) is computed
   * the difference is added to phase
 
-4. If user requested deltap dependence of the Twiss parameters, they are evaluated in computeDeltapDependency. Possible only for icase=5
-The equation corresponds to derivative of give variable.
+4. If user requested deltap dependence of the Twiss parameters, they are evaluated in computeDeltapDependency. It is possible only for icase=5.
+The programmed equations correspond to derivatives of given variable.
 For example,
 
-beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2)
 ```
+beta11 =   A_(1,1)*A_(1,1) + A_(1,2)*A_(1,2)
+
 d(beta11)/dp = d(A_(1,1))/dp * A_(1,1) + A_(1,1)*d(A_(1,1))/dp + ...
 
 d(A_(1,1))/dp == A_(1).sub.'100010'
 ```
 
-Result is stored in array beta_p, alfa_p, gama_p
-
+Result is stored in array beta_p, alfa_p, gama_p.   
 For dispersion up to order 4 is available, which in the icase=5 it trivial.
 For example, 3rd order dispersion, which is d(X)^4/d^4p, is
 ```
 s1%disp_p3(1) = 4.0*3.0*2.0*(A_script(1).sub.'000040')
 ```
 
-4 3 2 of course is to take out factorial to obtain value of the partial derivative.
-
-There is an implementation of the 2nd order disperison for 6D, that worked for old PTC, but I am afraid that with the new one it is not correct anymore.
+4 3 2 of course is to take out factorial to obtain value of the partial derivative.  
+There is an implementation of the 2nd order dispersion for 6D, that worked for old PTC, but I am afraid that with the new one it is not correct anymore.
 In fact this routine is never called for 56D or 6D, so the present code is dummy.

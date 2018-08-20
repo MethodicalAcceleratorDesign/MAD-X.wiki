@@ -1,17 +1,19 @@
 PTC_TWISS tracks A_ map
-A_ is a map that transforms phase space shapes (in purely linear case ellipses) into circles.
+A_ is a map that transforms phase space shapes (in purely linear case, of ellipses) into circles.
 
-* [A_ Initialization])()
-* [Computation of optics parameters from A_ ](PTC_TWISS:-equaltwiss)
-* Putting values to tables
+The routine can is made of the following parts
 
-  Implemented in routine puttwisstable.
+* Fetching of input parameters, options, switches and accrding configuration of PTC and of internal flags. Some not obvious points:
+  * Choice if the transfer map needs to be tracked together with A_, defined by flag doTMtrack. In a very common case of a ring with no initial parameters provided, the one turn map needs to be tracked anyway to find the closed solution. In this case the routine buffers the results for every element not to duplicate this time consuming operation.
+* [A_ Initialization])(PTC_TWISS-A_-Initialization)
+* Tracking of of A_, that can be element wise or integration node wise, and at each step
+    * [Computation of optics parameters from A_ ](PTC_TWISS:-equaltwiss)
+    * [Putting resulting values to MADX tables]
+      (PTC_TWISS-puttwisstable)
+    * Calculation of extra parameters delivered to special tables and data structures (PTC_TWISS-putusertable)
 
-  Some parameters needs to be scaled with energy increase deltaE (adiabatic damping). deltaE is sum of
-    * Reference momentum change from the first element to the current one (linacs, implemented in subroutine getdeltae )   
-    * beam momentum, i.e. zero order coefficient of the 5th coordinate. In other words deltap.
 
-  It also calculates Edwards-Teng parameters. It was already in the code
-  when I came. Comment says "Lebedev formula", I never investigated that.
-
-  * [Global ring parameters]()
+  * Production of summary tables with global parameters, depending on value of the flag ```isRing```.  
+    * [Summary and global ring parameters](PTC_TWISS-GlobalRingParams)
+    * [Summary of single pass](PTC_TWISS-OnePassSummary)
+  
