@@ -2,8 +2,12 @@
 
 ## Magic constants
 
-inform ??
-
+- `varl->list->inform[pos] == 0`  -> undefined reference in expression
+- `varl->list->inform[pos] == 1`  -> variable definined
+- `varl->list->inform[pos] == 2`  ->  separate list, do not drop variable ???
+- `var->type == 3 ` -> string
+- `var->type == 0 ` -> const
+- `var->val_type == 0 ` -> int
 
 
 ## Arrays and list
