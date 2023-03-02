@@ -1,5 +1,11 @@
 # Internal data structure
 
+## Magic constants
+
+inform ??
+
+
+
 ## Arrays and list
 
 Simple arrays
