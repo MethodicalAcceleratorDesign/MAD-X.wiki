@@ -232,7 +232,7 @@ struct el_list /* contains list of element pointers sorted by name */
 
 
 ## Nodes
-```
+```c
 struct align_info
 {
   struct expression* dx_expr;
